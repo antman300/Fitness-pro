@@ -1,0 +1,3812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitnessPro - Advanced Health & Nutrition Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Color Palette */
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff4e50;
+            --success: #00c9a7;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --dark-bg: #121212;
+            --dark-card: #1e1e1e;
+            --dark-text: #f0f0f0;
+            --light-bg: #f5f7fa;
+            --light-card: #ffffff;
+            --light-text: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        body.light-mode {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title p {
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        body.light-mode .section-title p {
+            color: #666;
+        }
+
+        .card {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode .card {
+            background-color: var(--light-card);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-header h3 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--dark-text);
+            font-size: 16px;
+        }
+
+        body.light-mode .form-control {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            color: var(--light-text);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background-color: rgba(37, 117, 252, 0.1);
+            padding: 8px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        body.light-mode .checkbox-item {
+            background-color: rgba(37, 117, 252, 0.05);
+        }
+
+        .checkbox-item:hover {
+            background-color: rgba(37, 117, 252, 0.2);
+        }
+
+        .checkbox-item input {
+            margin-right: 8px;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+        }
+
+        .disease-note {
+            background-color: rgba(255, 78, 80, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        body.light-mode .disease-note {
+            background-color: rgba(255, 78, 80, 0.05);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--dark-card);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode header {
+            background-color: var(--light-card);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+
+        body.light-mode nav ul li a {
+            color: var(--light-text);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--dark-text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.light-mode .theme-toggle {
+            color: var(--light-text);
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body.light-mode .theme-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Login Page */
+        .login-container {
+            max-width: 450px;
+            margin: 100px auto;
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        body.light-mode .login-container {
+            background-color: var(--light-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #aaa;
+        }
+
+        body.light-mode .login-header p {
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--dark-text);
+            font-size: 16px;
+        }
+
+        body.light-mode .form-control {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            color: var(--light-text);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.2);
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+        }
+
+        .forgot-password {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #aaa;
+        }
+
+        body.light-mode .signup-link {
+            color: #666;
+        }
+
+        .signup-link a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Dashboard */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero .btn {
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .hero .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode .stat-card {
+            background-color: var(--light-card);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-right: 20px;
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        body.light-mode .stat-info p {
+            color: #666;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .content-card {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode .content-card {
+            background-color: var(--light-card);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        .food-grid,
+        .workout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .food-item,
+        .workout-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        body.light-mode .food-item,
+        body.light-mode .workout-item {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .food-item:hover,
+        .workout-item:hover {
+            background-color: rgba(37, 117, 252, 0.1);
+            transform: translateX(5px);
+        }
+
+        .food-icon,
+        .workout-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+
+        .food-info h4,
+        .workout-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .food-info p,
+        .workout-info p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        body.light-mode .food-info p,
+        body.light-mode .workout-info p {
+            color: #666;
+        }
+
+        /* Health Assessment */
+        .assessment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .assessment-header i {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .assessment-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .assessment-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .assessment-details {
+            padding: 20px;
+            background-color: rgba(37, 117, 252, 0.1);
+            border-radius: 10px;
+        }
+
+        body.light-mode .assessment-details {
+            background-color: rgba(37, 117, 252, 0.05);
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.light-mode .detail-item {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-weight: 600;
+        }
+
+        .bmi-scale {
+            height: 30px;
+            background: linear-gradient(to right,
+                #00c9a7 0%,
+                #00c9a7 18.5%,
+                #ffc107 18.5%,
+                #ffc107 25%,
+                #ff9800 25%,
+                #ff9800 30%,
+                #dc3545 30%,
+                #dc3545 100%);
+            border-radius: 15px;
+            position: relative;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .bmi-marker {
+            position: absolute;
+            top: -10px;
+            width: 20px;
+            height: 50px;
+            background-color: white;
+            border: 2px solid #333;
+            border-radius: 3px;
+            transform: translateX(-50%);
+            transition: left 1s ease-in-out;
+        }
+
+        .recommendations {
+            margin-top: 40px;
+        }
+
+        .recommendation-card {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode .recommendation-card {
+            background-color: var(--light-card);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .recommendation-card h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .recommendation-card h3 i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .recommendation-card ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .recommendation-card li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .recommendation-card li:before {
+            content: "•";
+            color: var(--primary);
+            position: absolute;
+            left: -20px;
+        }
+
+        /* Healthy Foods */
+        .foods-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .food-card {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        body.light-mode .food-card {
+            background-color: var(--light-card);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .food-image {
+            height: 200px;
+            background-color: #333;
+            overflow: hidden;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .food-card:hover .food-image img {
+            transform: scale(1.05);
+        }
+
+        .food-info {
+            padding: 20px;
+        }
+
+        .food-info h3 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .food-info h3 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .food-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        body.light-mode .food-meta {
+            color: #666;
+        }
+
+        .food-description {
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        body.light-mode .food-description {
+            color: #666;
+        }
+
+        .food-benefits h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .food-benefits h4 i {
+            margin-right: 10px;
+            color: var(--success);
+        }
+
+        .food-benefits ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .food-benefits li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .food-benefits li:before {
+            content: "✓";
+            color: var(--success);
+            position: absolute;
+            left: -20px;
+        }
+
+        /* Food Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+            animation: modalopen 0.4s;
+        }
+
+        body.light-mode .modal-content {
+            background-color: var(--light-card);
+        }
+
+        @keyframes modalopen {
+            from {
+                opacity: 0;
+                transform: translateY(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: #aaa;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header i {
+            font-size: 2rem;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .modal-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .modal-image {
+            height: 300px;
+            background-color: #333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ingredients {
+            margin-top: 20px;
+        }
+
+        .ingredients h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ingredients h3 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .ingredients ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .ingredients li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .ingredients li:before {
+            content: "•";
+            color: var(--secondary);
+            position: absolute;
+            left: -20px;
+        }
+
+        .benefits {
+            margin-top: 20px;
+        }
+
+        .benefits h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .benefits h3 i {
+            margin-right: 10px;
+            color: var(--success);
+        }
+
+        .benefits ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .benefits li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .benefits li:before {
+            content: "•";
+            color: var(--success);
+            position: absolute;
+            left: -20px;
+        }
+
+        /* Workouts */
+        .workouts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .workout-card {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode .workout-card {
+            background-color: var(--light-card);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .workout-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .workout-image {
+            height: 200px;
+            background-color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workout-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .workout-card:hover .workout-image img {
+            transform: scale(1.05);
+        }
+
+        .workout-info {
+            padding: 20px;
+        }
+
+        .workout-info h3 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .workout-info h3 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .workout-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        body.light-mode .workout-meta {
+            color: #666;
+        }
+
+        .workout-description {
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        body.light-mode .workout-description {
+            color: #666;
+        }
+
+        .workout-benefits h4 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .workout-benefits h4 i {
+            margin-right: 10px;
+            color: var(--success);
+        }
+
+        .workout-benefits ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .workout-benefits li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .workout-benefits li:before {
+            content: "✓";
+            color: var(--success);
+            position: absolute;
+            left: -20px;
+        }
+
+        /* Gyms */
+        .gyms-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .gym-card {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode .gym-card {
+            background-color: var(--light-card);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gym-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .gym-image {
+            height: 200px;
+            background-color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gym-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gym-card:hover .gym-image img {
+            transform: scale(1.05);
+        }
+
+        .gym-info {
+            padding: 20px;
+        }
+
+        .gym-info h3 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .gym-info h3 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .gym-rating {
+            color: var(--warning);
+            margin-bottom: 10px;
+        }
+
+        .gym-location {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .gym-location i {
+            margin-right: 5px;
+        }
+
+        .gym-details {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.light-mode .gym-details {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .gym-detail {
+            text-align: center;
+        }
+
+        .gym-detail i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+
+        .gym-features {
+            margin: 20px 0;
+        }
+
+        .gym-features h4 {
+            margin-bottom: 10px;
+        }
+
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .feature-tag {
+            background-color: rgba(37, 117, 252, 0.1);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        body.light-mode .feature-tag {
+            background-color: rgba(37, 117, 252, 0.05);
+        }
+
+        .gym-description {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .gym-features-detail {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-item i {
+            margin-right: 10px;
+            color: var(--success);
+        }
+
+        .gym-location-detail {
+            height: 300px;
+            background-color: #333;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .subscription-options {
+            background-color: rgba(37, 117, 252, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        body.light-mode .subscription-options {
+            background-color: rgba(37, 117, 252, 0.05);
+        }
+
+        .subscription-options h4 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .subscription-options h4 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .subscription-options ul {
+            list-style: none;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .subscription-options li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .subscription-options li:before {
+            content: "•";
+            color: var(--secondary);
+            position: absolute;
+            left: -20px;
+        }
+
+        /* Subscription Plans */
+        .plans-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .plans-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .plans-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .plans-header p {
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        body.light-mode .plans-header p {
+            color: #666;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .plan-card {
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        body.light-mode .plan-card {
+            background-color: var(--light-card);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .plan-card.popular {
+            border: 2px solid var(--primary);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .plan-header {
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .plan-header h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .plan-features {
+            padding: 30px;
+        }
+
+        .plan-features ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.light-mode .plan-features li {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li i {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        /* Payment Page */
+        .payment-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        body.light-mode .payment-container {
+            background-color: var(--light-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .payment-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-header h1 i {
+            margin-right: 15px;
+            color: var(--success);
+        }
+
+        .payment-header p {
+            color: #aaa;
+        }
+
+        body.light-mode .payment-header p {
+            color: #666;
+        }
+
+        .payment-summary {
+            background-color: rgba(0, 201, 167, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        body.light-mode .payment-summary {
+            background-color: rgba(0, 201, 167, 0.05);
+        }
+
+        .payment-summary h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .payment-summary h3 i {
+            margin-right: 10px;
+            color: var(--success);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding-top: 10px;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.light-mode .summary-total {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        body.light-mode .payment-method {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .payment-method.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .payment-form {
+            display: none;
+        }
+
+        .payment-form.active {
+            display: block;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--dark-text);
+            font-size: 16px;
+        }
+
+        body.light-mode .form-control {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            color: var(--light-text);
+        }
+
+        /* Calculator */
+        .calculator-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        body.light-mode .calculator-container {
+            background-color: var(--light-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .calculator-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calculator-header h1 i {
+            margin-right: 15px;
+            color: var(--primary);
+        }
+
+        .calculator-header p {
+            color: #aaa;
+        }
+
+        body.light-mode .calculator-header p {
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--dark-text);
+            font-size: 16px;
+        }
+
+        body.light-mode .form-control {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            color: var(--light-text);
+        }
+
+        .results-section {
+            background-color: rgba(37, 117, 252, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        body.light-mode .results-section {
+            background-color: rgba(37, 117, 252, 0.05);
+        }
+
+        .results-section h2 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .results-section h2 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.light-mode .result-item {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-weight: 600;
+        }
+
+        /* Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot {
+            width: 350px;
+            height: 500px;
+            background-color: var(--dark-card);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            display: none;
+        }
+
+        body.light-mode .chatbot {
+            background-color: var(--light-card);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .chatbot.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-chatbot {
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-chatbot:hover {
+            transform: rotate(90deg);
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background-color: var(--primary);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .ai-message {
+            background-color: #333;
+            color: var(--dark-text);
+            align-self: flex-start;
+        }
+
+        body.light-mode .ai-message {
+            background-color: #f0f0f0;
+            color: var(--light-text);
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.light-mode .chat-input {
+            background-color: rgba(0, 0, 0, 0.05);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 30px;
+            border: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--dark-text);
+            margin-right: 10px;
+        }
+
+        body.light-mode .chat-input input {
+            background-color: rgba(0, 0, 0, 0.05);
+            color: var(--light-text);
+        }
+
+        .chat-input button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-card);
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        body.light-mode footer {
+            background-color: var(--light-card);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--dark-text);
+        }
+
+        body.light-mode .footer-column h3 {
+            color: var(--light-text);
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        body.light-mode .footer-links a {
+            color: #666;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--dark-text);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        body.light-mode .social-links a {
+            background-color: rgba(0, 0, 0, 0.05);
+            color: var(--light-text);
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        body.light-mode .footer-bottom {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: #666;
+        }
+
+        /* Page Styles */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Doctor AI: Advanced Sleep Advisor Specific Styles */
+        #sleepAdvisorPage .form-group {
+            margin-bottom: 20px;
+        }
+        #sleepAdvisorPage .form-control-range {
+            width: 100%;
+            margin-top: 5px;
+            cursor: pointer; /* Make it clear it's interactive */
+        }
+        #sleepAdvisorPage .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        #sleepAdvisorPage .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: var(--transition);
+            background-color: rgba(37, 117, 252, 0.1);
+        }
+        body.light-mode #sleepAdvisorPage .checkbox-item {
+             background-color: rgba(37, 117, 252, 0.05);
+        }
+        #sleepAdvisorPage .checkbox-item:hover {
+            background-color: rgba(37, 117, 252, 0.2);
+        }
+        #sleepAdvisorPage .checkbox-item input {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        #sleepAdvisorPage .checkbox-item label {
+            cursor: pointer;
+            width: 100%; /* Make label area clickable */
+        }
+
+        #sleepAdvisorPage .result-item {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        body.light-mode #sleepAdvisorPage .result-item {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        #sleepAdvisorPage .result-label {
+            font-weight: 500;
+        }
+        #sleepAdvisorPage .result-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Ensure icons align nicely */
+        #sleepAdvisorPage .card-header h3 i,
+        #sleepAdvisorPage .recommendation-card h3 i {
+            margin-right: 10px;
+        }
+
+        /* Style the efficiency score to stand out */
+        #sleepEfficiencyScore.result-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            /* Add color based on score? */
+        }
+        /* --- End of Doctor AI Sleep Advisor Styles --- */
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assessment-content,
+            .modal-content-grid,
+            .gym-detail-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .chatbot {
+                width: 300px;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <div class="logo">FitnessPro</div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="dashboard"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="assessment"><i class="fas fa-calculator"></i> Health Assessment</a></li>
+                        <li><a href="#" class="nav-link" data-page="workouts"><i class="fas fa-dumbbell"></i> Workouts</a></li>
+                        <li><a href="#" class="nav-link" data-page="healthyFoods"><i class="fas fa-utensils"></i> Healthy Foods</a></li>
+                        <li><a href="#" class="nav-link" data-page="sleepAdvisor"><i class="fas fa-moon"></i> Sleep Advisor</a></li> <!-- Added Sleep Advisor Link -->
+                        <li><a href="#" class="nav-link" data-page="videos"><i class="fas fa-play-circle"></i> Videos</a></li>
+                        <li><a href="#" class="nav-link" data-page="gyms"><i class="fas fa-dumbbell"></i> Gyms</a></li>
+                        <li><a href="#" class="nav-link" data-page="plans"><i class="fas fa-clipboard-list"></i> Plans</a></li>
+                        <li><a href="#" class="nav-link" data-page="calculator"><i class="fas fa-calculator"></i> Calculator</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </nav>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Login Page (Default View) -->
+        <div id="loginPage" class="page active">
+            <div class="container">
+                <div class="login-container">
+                    <div class="login-header">
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to access your personalized fitness dashboard</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        <div class="form-footer">
+                            <div class="remember-me">
+                                <input type="checkbox" id="rememberMe">
+                                <label for="rememberMe">Remember Me</label>
+                            </div>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                    </form>
+                    <div class="signup-link">
+                        Don't have an account? <a href="#" id="showSignup">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page">
+            <div class="hero">
+                <div class="container">
+                    <h1>Transform Your Health & Fitness Journey</h1>
+                    <p>Get personalized workout plans, nutrition advice, and health tracking all in one place</p>
+                    <a href="#" class="btn" onclick="showPage('assessment')">Start Your Assessment</a>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>2,200</h3>
+                            <p>Calories Goal</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-walking"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>8,500</h3>
+                            <p>Steps Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>72 kg</h3>
+                            <p>Current Weight</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Workouts This Month</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-utensils"></i> Recommended Foods</h3>
+                            <a href="#" class="view-all" onclick="showPage('healthyFoods')">View All</a>
+                        </div>
+                        <div class="food-grid">
+                            <div class="food-item">
+                                <div class="food-icon">
+                                    <i class="fas fa-egg"></i>
+                                </div>
+                                <div class="food-info">
+                                    <h4>Protein-Rich Breakfast</h4>
+                                    <p>Eggs, Oatmeal, Berries</p>
+                                </div>
+                            </div>
+                            <div class="food-item">
+                                <div class="food-icon">
+                                    <i class="fas fa-fish"></i>
+                                </div>
+                                <div class="food-info">
+                                    <h4>Lean Protein Lunch</h4>
+                                    <p>Grilled Salmon, Quinoa</p>
+                                </div>
+                            </div>
+                            <div class="food-item">
+                                <div class="food-icon">
+                                    <i class="fas fa-apple-alt"></i>
+                                </div>
+                                <div class="food-info">
+                                    <h4>Healthy Snack</h4>
+                                    <p>Mixed Nuts, Apple</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-dumbbell"></i> Today's Workout</h3>
+                            <a href="#" class="view-all" onclick="showPage('workouts')">View All</a>
+                        </div>
+                        <div class="workout-grid">
+                            <div class="workout-item">
+                                <div class="workout-icon">
+                                    <i class="fas fa-running"></i>
+                                </div>
+                                <div class="workout-info">
+                                    <h4>Morning Run</h4>
+                                    <p>30 minutes</p>
+                                </div>
+                            </div>
+                            <div class="workout-item">
+                                <div class="workout-icon">
+                                    <i class="fas fa-dumbbell"></i>
+                                </div>
+                                <div class="workout-info">
+                                    <h4>Upper Body Strength</h4>
+                                    <p>45 minutes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Assessment Page -->
+        <div id="assessmentPage" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fas fa-calculator"></i> Health Assessment</h2>
+                    <p>Calculate your BMI and get personalized health recommendations</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Enter Your Details</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="healthAssessmentForm">
+                            <div class="form-group">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" id="weight" class="form-control" placeholder="Enter your weight" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" id="height" class="form-control" placeholder="Enter your height" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Do you have any of these diseases?</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="diabetes" name="diseases" value="diabetes">
+                                        <label for="diabetes">Diabetes</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="hypertension" name="diseases" value="hypertension">
+                                        <label for="hypertension">Hypertension</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="heartDisease" name="diseases" value="heartDisease">
+                                        <label for="heartDisease">Heart Disease</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="disease-note">
+                                <p><i class="fas fa-exclamation-circle"></i> If you have any of these diseases, please consult with your doctor before starting any new diet or exercise program.</p>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Calculate BMI</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End of Health Assessment Page -->
+
+        <!-- Doctor AI: Advanced Sleep Advisor Page -->
+        <div id="sleepAdvisorPage" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fas fa-moon"></i> Doctor AI: Advanced Sleep Advisor</h2>
+                    <p>Get a personalized sleep plan based on your unique profile.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Your Sleep Profile</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="sleepAssessmentForm">
+                            <div class="form-group">
+                                <label for="sleepAge">Age <span style="color:var(--accent);">*</span></label>
+                                <input type="number" id="sleepAge" class="form-control" min="1" max="120" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sleepGender">Gender <span style="color:var(--accent);">*</span></label>
+                                <select id="sleepGender" class="form-control" required>
+                                    <option value="">Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sleepActivityLevel">Weekly Activity Level <span style="color:var(--accent);">*</span></label>
+                                <select id="sleepActivityLevel" class="form-control" required>
+                                    <option value="">Select</option>
+                                    <option value="sedentary">Sedentary (little/no exercise)</option>
+                                    <option value="light">Lightly Active (light exercise 1-3 days)</option>
+                                    <option value="moderate">Moderately Active (moderate exercise 3-5 days)</option>
+                                    <option value="active">Very Active (hard exercise 6-7 days)</option>
+                                    <option value="extra">Extremely Active (very hard exercise, physical job)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sleepStress">Average Daily Stress Level (1-10) <span style="color:var(--accent);">*</span></label>
+                                <input type="range" id="sleepStress" class="form-control-range" min="1" max="10" value="5" required>
+                                <span id="sleepStressValue">5</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sleepQuality">Current Sleep Quality (1-10) <span style="color:var(--accent);">*</span></label>
+                                <input type="range" id="sleepQuality" class="form-control-range" min="1" max="10" value="5" required>
+                                <span id="sleepQualityValue">5</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sleepSchedule">Typical Sleep Schedule</label>
+                                <select id="sleepSchedule" class="form-control">
+                                    <option value="regular">Regular (same bedtime/wake time daily)</option>
+                                    <option value="irregular">Irregular</option>
+                                    <option value="shift">Shift Work</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sleepGoal">Primary Sleep Goal</label>
+                                <select id="sleepGoal" class="form-control">
+                                    <option value="duration">Increase Sleep Duration</option>
+                                    <option value="quality">Improve Sleep Quality</option>
+                                    <option value="timing">Adjust Sleep Timing</option>
+                                    <option value="all">Improve All Aspects</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Existing Conditions (Check all that apply)</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="conditionInsomnia" name="conditions" value="insomnia">
+                                        <label for="conditionInsomnia">Insomnia</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="conditionApnea" name="conditions" value="sleepApnea">
+                                        <label for="conditionApnea">Sleep Apnea</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="conditionRls" name="conditions" value="rls">
+                                        <label for="conditionRls">Restless Legs Syndrome (RLS)</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="conditionAnxiety" name="conditions" value="anxiety">
+                                        <label for="conditionAnxiety">Anxiety</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="conditionNone" name="conditions" value="none">
+                                        <label for="conditionNone">None of the above</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-calculator"></i> Get My Advanced Sleep Plan</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="sleepResultsSection" class="card" style="display: none; margin-top: 30px;">
+                    <div class="card-header">
+                        <h3><i class="fas fa-file-medical"></i> Your Personalized Sleep Plan</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="result-item">
+                            <span class="result-label">Recommended Sleep Duration:</span>
+                            <span id="recommendedSleepDuration" class="result-value">-- hours</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Suggested Bedtime (for 6:30 AM wake-up):</span>
+                            <span id="suggestedBedtime" class="result-value">--:-- --</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Suggested Wake-up Time:</span>
+                            <span class="result-value">6:30 AM</span> <!-- Fixed for simplicity in this example -->
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Sleep Efficiency Score:</span>
+                            <span id="sleepEfficiencyScore" class="result-value">--%</span>
+                        </div>
+
+                        <div class="recommendations">
+                            <div class="recommendation-card">
+                                <h3><i class="fas fa-heartbeat"></i> Your Sleep Health Summary</h3>
+                                <p id="sleepHealthSummary"></p>
+                            </div>
+
+                            <div class="recommendation-card">
+                                <h3><i class="fas fa-lightbulb"></i> Doctor AI's Personalized Tips</h3>
+                                <ul id="sleepTipsList">
+                                    <!-- Tips will be populated by JavaScript -->
+                                </ul>
+                            </div>
+
+                            <div class="recommendation-card">
+                                <h3><i class="fas fa-calendar-alt"></i> 7-Day Sleep Hygiene Plan</h3>
+                                <ol id="sleepHygienePlan">
+                                    <!-- Plan will be populated by JavaScript -->
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End of Doctor AI: Advanced Sleep Advisor Page -->
+
+        <!-- Results Page -->
+        <div id="resultsPage" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fas fa-chart-line"></i> Your Health Assessment Results</h2>
+                    <p>Based on your inputs, here are your personalized recommendations</p>
+                </div>
+
+                <div class="card">
+                    <div class="assessment-header">
+                        <i class="fas fa-calculator"></i>
+                        <h2>BMI Calculation</h2>
+                    </div>
+                    <div class="assessment-content">
+                        <div class="assessment-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Your BMI:</span>
+                                <span id="bmiValue" class="detail-value">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Category:</span>
+                                <span id="bmiCategory" class="detail-value">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Healthy Range:</span>
+                                <span class="detail-value">18.5 - 24.9</span>
+                            </div>
+                        </div>
+                        <div class="bmi-visual">
+                            <div class="bmi-scale">
+                                <div class="bmi-marker" id="bmiMarker"></div>
+                            </div>
+                            <div class="scale-labels">
+                                <span>Underweight</span>
+                                <span>Normal</span>
+                                <span>Overweight</span>
+                                <span>Obese</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <div class="recommendation-card">
+                        <h3><i class="fas fa-apple-alt"></i> Nutrition Recommendations</h3>
+                        <ul id="nutritionRecommendations">
+                            <!-- Recommendations will be populated by JavaScript -->
+                        </ul>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <h3><i class="fas fa-dumbbell"></i> Exercise Recommendations</h3>
+                        <ul id="exerciseRecommendations">
+                            <!-- Recommendations will be populated by JavaScript -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Healthy Foods Page -->
+        <div id="healthyFoodsPage" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fas fa-utensils"></i> Healthy Foods</h2>
+                    <p>Discover nutritious meals and snacks to fuel your body</p>
+                </div>
+
+                <div class="foods-container" id="foodsContainer">
+                    <!-- Food cards will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Food Detail Modal -->
+        <div class="modal" id="foodDetailModal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="modal-header">
+                    <i class="fas fa-utensils"></i>
+                    <h2 id="modalFoodTitle">Food Title</h2>
+                </div>
+                <div class="modal-content-grid">
+                    <div class="modal-image">
+                        <img id="modalFoodImage" src="" alt="Food Image">
+                    </div>
+                    <div class="modal-info">
+                        <div class="ingredients">
+                            <h3><i class="fas fa-list"></i> Ingredients</h3>
+                            <ul id="modalFoodIngredients">
+                                <!-- Ingredients will be populated by JavaScript -->
+                            </ul>
+                        </div>
+                        <div class="benefits">
+                            <h3><i class="fas fa-star"></i> Health Benefits</h3>
+                            <ul id="modalFoodBenefits">
+                                <!-- Benefits will be populated by JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workouts Page -->
+        <div id="workoutsPage" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fas fa-dumbbell"></i> Workout Plans</h2>
+                    <p>Find the perfect exercise routine for your fitness level</p>
+                </div>
+
+                <div class="workouts-container" id="workoutsContainer">
+                    <!-- Workout cards will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Gyms Page -->
+        <div id="gymsPage" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fas fa-dumbbell"></i> Find a Gym</h2>
+                    <p>Discover gyms near you with top-notch facilities</p>
+                </div>
+
+                <div class="gyms-container" id="gymsContainer">
+                    <!-- Gym cards will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Gym Detail Modal -->
+        <div class="modal gym-detail-modal" id="gymDetailModal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="gym-detail-header">
+                    <i class="fas fa-dumbbell"></i>
+                    <h2 id="gymDetailName">Gym Name</h2>
+                </div>
+                <div class="gym-detail-content">
+                    <div class="gym-detail-image">
+                        <img id="gymDetailImage" src="" alt="Gym Image">
+                    </div>
+                    <div class="gym-detail-info">
+                        <div class="gym-meta-detail">
+                            <div class="gym-meta-item">
+                                <i class="fas fa-star"></i>
+                                <div class="meta-value" id="gymDetailRating">4.5</div>
+                                <div class="meta-label">Rating</div>
+                            </div>
+                            <div class="gym-meta-item">
+                                <i class="fas fa-users"></i>
+                                <div class="meta-value" id="gymDetailMembers">1200</div>
+                                <div class="meta-label">Members</div>
+                            </div>
+                            <div class="gym-meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div class="meta-value" id="gymDetailDistance">2.5 km</div>
+                                <div class="meta-label">Distance</div>
+                            </div>
+                        </div>
+                        <p class="gym-detail-description" id="gymDetailDescription"></p>
+                        <h3><i class="fas fa-check-circle"></i> Facilities</h3>
+                        <div class="gym-features-detail" id="gymDetailFeatures">
+                            <!-- Features will be populated by JavaScript -->
+                        </div>
+                        <div class="gym-location-detail">
+                            <p>Map Location Placeholder</p>
+                        </div>
+                        <div class="subscription-options">
+                            <h3><i class="fas fa-tags"></i> Membership Options</h3>
+                            <ul class="subscription-list" id="gymDetailSubscriptions">
+                                <!-- Subscriptions will be populated by JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Videos Page -->
+        <div id="videosPage" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fas fa-play-circle"></i> Workout Videos</h2>
+                    <p>Follow along with our expert trainers</p>
+                </div>
+
+                <div class="videos-container" id="videosContainer">
+                    <!-- Video cards will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Plans Page -->
+        <div id="plansPage" class="page">
+            <div class="container">
+                <div class="plans-container">
+                    <div class="plans-header">
+                        <h1>Choose Your Plan</h1>
+                        <p>Select the perfect subscription for your fitness journey</p>
+                    </div>
+
+                    <div class="plans-grid">
+                        <div class="plan-card">
+                            <div class="plan-header">
+                                <h3>Basic</h3>
+                                <div class="plan-price">$9.99<span>/month</span></div>
+                            </div>
+                            <div class="plan-features">
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Access to Dashboard</li>
+                                    <li><i class="fas fa-check"></i> Basic Workouts</li>
+                                    <li><i class="fas fa-check"></i> Healthy Recipes</li>
+                                    <li><i class="fas fa-times"></i> Personalized Plans</li>
+                                    <li><i class="fas fa-times"></i> Advanced Analytics</li>
+                                </ul>
+                            </div>
+                            <button class="select-plan" data-plan="basic">Select Plan</button>
+                        </div>
+
+                        <div class="plan-card popular">
+                            <div class="popular-tag">Popular</div>
+                            <div class="plan-header">
+                                <h3>Pro</h3>
+                                <div class="plan-price">$19.99<span>/month</span></div>
+                            </div>
+                            <div class="plan-features">
+                                <ul>
+                                    <li><i class="fas fa-check"></i> All Basic Features</li>
+                                    <li><i class="fas fa-check"></i> Personalized Workouts</li>
+                                    <li><i class="fas fa-check"></i> Advanced Nutrition Plans</li>
+                                    <li><i class="fas fa-check"></i> Full Video Library</li>
+                                    <li><i class="fas fa-check"></i> Premium Recipes</li>
+                                    <li><i class="fas fa-check"></i> Monthly Progress Reports</li>
+                                    <li><i class="fas fa-times"></i> 1-on-1 Coaching</li>
+                                </ul>
+                            </div>
+                            <button class="select-plan" data-plan="pro">Select Plan</button>
+                        </div>
+
+                        <div class="plan-card">
+                            <div class="plan-header">
+                                <h3>Premium</h3>
+                                <div class="plan-price">$29.99<span>/month</span></div>
+                            </div>
+                            <div class="plan-features">
+                                <ul>
+                                    <li><i class="fas fa-check"></i> All Pro Features</li>
+                                    <li><i class="fas fa-check"></i> Personalized Meal Plans</li>
+                                    <li><i class="fas fa-check"></i> 1-on-1 Coaching Sessions</li>
+                                    <li><i class="fas fa-check"></i> Priority Support</li>
+                                    <li><i class="fas fa-check"></i> Exclusive Workshops</li>
+                                    <li><i class="fas fa-check"></i> Custom Goal Tracking</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-outline select-plan" data-plan="premium">Select Plan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Page -->
+        <div id="paymentPage" class="page">
+            <div class="container">
+                <div class="payment-container">
+                    <div class="payment-header">
+                        <h1><i class="fas fa-credit-card"></i> Complete Your Payment</h1>
+                        <p>Securely process your subscription payment</p>
+                    </div>
+
+                    <div class="payment-summary">
+                        <h3><i class="fas fa-receipt"></i> Order Summary</h3>
+                        <div class="summary-item">
+                            <span>Pro Plan (Monthly)</span>
+                            <span>$19.99</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Tax</span>
+                            <span>$1.60</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span>$21.59</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+                        <div class="payment-method active" data-method="card">
+                            <i class="fas fa-credit-card"></i> Credit Card
+                        </div>
+                        <div class="payment-method" data-method="paypal">
+                            <i class="fab fa-paypal"></i> PayPal
+                        </div>
+                        <div class="payment-method" data-method="apple">
+                            <i class="fab fa-apple"></i> Apple Pay
+                        </div>
+                    </div>
+
+                    <div class="payment-form active" id="cardPaymentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" class="form-control" placeholder="123">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardName">Name on Card</label>
+                                <input type="text" id="cardName" class="form-control" placeholder="John Doe">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">Pay Now</button>
+                    </div>
+
+                    <div class="payment-form" id="paypalPaymentForm">
+                        <p>PayPal payment form would be integrated here.</p>
+                        <button class="btn btn-primary" style="width: 100%;">Pay with PayPal</button>
+                    </div>
+
+                    <div class="payment-form" id="applePaymentForm">
+                        <p>Apple Pay payment form would be integrated here.</p>
+                        <button class="btn btn-primary" style="width: 100%;">Pay with Apple Pay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Page -->
+        <div id="calculatorPage" class="page">
+            <div class="container">
+                <div class="calculator-container">
+                    <div class="calculator-header">
+                        <h1><i class="fas fa-calculator"></i> Calorie Calculator</h1>
+                        <p>Calculate your daily calorie needs based on your activity level</p>
+                    </div>
+
+                    <form id="calorieCalculatorForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="calcWeight">Weight (kg)</label>
+                                <input type="number" id="calcWeight" class="form-control" placeholder="Enter your weight" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="calcHeight">Height (cm)</label>
+                                <input type="number" id="calcHeight" class="form-control" placeholder="Enter your height" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="calcAge">Age</label>
+                                <input type="number" id="calcAge" class="form-control" placeholder="Enter your age" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="calcGender">Gender</label>
+                                <select id="calcGender" class="form-control" required>
+                                    <option value="">Select your gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="calcActivity">Activity Level</label>
+                            <select id="calcActivity" class="form-control" required>
+                                <option value="">Select your activity level</option>
+                                <option value="sedentary">Sedentary (little or no exercise)</option>
+                                <option value="light">Lightly Active (light exercise 1-3 days/week)</option>
+                                <option value="moderate">Moderately Active (moderate exercise 3-5 days/week)</option>
+                                <option value="active">Very Active (hard exercise 6-7 days/week)</option>
+                                <option value="extra">Extra Active (very hard exercise & physical job)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Calculate Calories</button>
+                    </form>
+
+                    <div class="results-section" id="calculatorResults" style="display: none;">
+                        <h2><i class="fas fa-calculator"></i> Your Results</h2>
+                        <div class="result-item">
+                            <span class="result-label">Basal Metabolic Rate (BMR):</span>
+                            <span id="bmrResult" class="result-value">-- calories/day</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Daily Energy Expenditure (TDEE):</span>
+                            <span id="tdeeResult" class="result-value">-- calories/day</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">To Maintain Weight:</span>
+                            <span class="result-value">Consume <span id="maintainCalories">--</span> calories/day</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">To Lose 0.5 kg/week:</span>
+                            <span class="result-value">Consume <span id="loseCalories">--</span> calories/day</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">To Gain 0.5 kg/week:</span>
+                            <span class="result-value">Consume <span id="gainCalories">--</span> calories/day</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contactPage" class="page">
+            <div class="container">
+                <div class="contact-container">
+                    <div class="contact-header">
+                        <h1>Contact Us</h1>
+                        <p>Get in touch with our support team</p>
+                    </div>
+
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="info-content">
+                                <h3>Our Location</h3>
+                                <p>123 Fitness Street, Health City, HC 12345</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-phone"></i>
+                            <div class="info-content">
+                                <h3>Phone Number</h3>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-envelope"></i>
+                            <div class="info-content">
+                                <h3>Email Address</h3>
+                                <p><a href="mailto:support@fitnesspro.com">support@fitnesspro.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Name</label>
+                                <input type="text" id="contactName" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" class="form-control" placeholder="Your Email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" class="form-control" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="chatbot" id="chatbot">
+            <div class="chat-header">
+                <span>AI Assistant</span>
+                <span class="close-chatbot" id="closeChatbot">&times;</span>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-message">
+                    Hello! I'm your AI fitness assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type your message...">
+                <button id="chatSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FitnessPro</h3>
+                    <p>Your ultimate destination for health and fitness transformation.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('dashboard')"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#" onclick="showPage('assessment')"><i class="fas fa-chevron-right"></i> Health Assessment</a></li>
+                        <li><a href="#" onclick="showPage('workouts')"><i class="fas fa-chevron-right"></i> Workouts</a></li>
+                        <li><a href="#" onclick="showPage('healthyFoods')"><i class="fas fa-chevron-right"></i> Healthy Foods</a></li>
+                        <li><a href="#" onclick="showPage('sleepAdvisor')"><i class="fas fa-chevron-right"></i> Sleep Advisor</a></li> <!-- Added Sleep Advisor Link -->
+                        <li><a href="#" onclick="showPage('videos')"><i class="fas fa-chevron-right"></i> Videos</a></li>
+                        <li><a href="#" onclick="showPage('gyms')"><i class="fas fa-chevron-right"></i> Gyms</a></li>
+                        <li><a href="#" onclick="showPage('plans')"><i class="fas fa-chevron-right"></i> Plans</a></li>
+                        <li><a href="#" onclick="showPage('calculator')"><i class="fas fa-chevron-right"></i> Calculator</a></li>
+                        <li><a href="#" onclick="showPage('contact')"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tutorials</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Nutrition Guide</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Workout Plans</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('contact')"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FitnessPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const healthAssessmentForm = document.getElementById('healthAssessmentForm');
+        const healthResultsPage = document.getElementById('resultsPage');
+        const bmiValue = document.getElementById('bmiValue');
+        const bmiCategory = document.getElementById('bmiCategory');
+        const bmiMarker = document.getElementById('bmiMarker');
+        const nutritionRecommendations = document.getElementById('nutritionRecommendations');
+        const exerciseRecommendations = document.getElementById('exerciseRecommendations');
+        const foodsContainer = document.getElementById('foodsContainer');
+        const foodDetailModal = document.getElementById('foodDetailModal');
+        const closeModal = document.querySelector('.close-modal');
+        const modalFoodTitle = document.getElementById('modalFoodTitle');
+        const modalFoodImage = document.getElementById('modalFoodImage');
+        const modalFoodIngredients = document.getElementById('modalFoodIngredients');
+        const modalFoodBenefits = document.getElementById('modalFoodBenefits');
+        const workoutsContainer = document.getElementById('workoutsContainer');
+        const gymsContainer = document.getElementById('gymsContainer');
+        const gymDetailModal = document.getElementById('gymDetailModal');
+        const gymDetailName = document.getElementById('gymDetailName');
+        const gymDetailImage = document.getElementById('gymDetailImage');
+        const gymDetailRating = document.getElementById('gymDetailRating');
+        const gymDetailMembers = document.getElementById('gymDetailMembers');
+        const gymDetailDistance = document.getElementById('gymDetailDistance');
+        const gymDetailDescription = document.getElementById('gymDetailDescription');
+        const gymDetailFeatures = document.getElementById('gymDetailFeatures');
+        const gymDetailSubscriptions = document.getElementById('gymDetailSubscriptions');
+        const closeGymModal = gymDetailModal.querySelector('.close-modal');
+        const videosContainer = document.getElementById('videosContainer');
+        const selectPlanButtons = document.querySelectorAll('.select-plan');
+        const paymentPage = document.getElementById('paymentPage');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        const paymentForms = document.querySelectorAll('.payment-form');
+        const calorieCalculatorForm = document.getElementById('calorieCalculatorForm');
+        const calculatorResults = document.getElementById('calculatorResults');
+        const bmrResult = document.getElementById('bmrResult');
+        const tdeeResult = document.getElementById('tdeeResult');
+        const maintainCalories = document.getElementById('maintainCalories');
+        const loseCalories = document.getElementById('loseCalories');
+        const gainCalories = document.getElementById('gainCalories');
+        const contactForm = document.getElementById('contactForm');
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbot = document.getElementById('chatbot');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const loginForm = document.getElementById('loginForm');
+        const showSignup = document.getElementById('showSignup');
+
+        // Theme Toggle
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('light-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the requested page
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Add event listeners to navigation links
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    if (pageId) {
+                        showPage(pageId);
+                    }
+                });
+            });
+
+            // Login Form
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    
+                    if (email && password) {
+                        // Simulate login
+                        alert('Login successful!');
+                        showPage('dashboard');
+                    } else {
+                        alert('Please fill in all fields.');
+                    }
+                });
+            }
+
+            // Show Signup
+            if (showSignup) {
+                showSignup.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    alert('Signup functionality would be implemented here.');
+                });
+            }
+
+            // Health Assessment Form
+            if (healthAssessmentForm) {
+                healthAssessmentForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const weight = parseFloat(document.getElementById('weight').value);
+                    const height = parseFloat(document.getElementById('height').value);
+                    const diseases = Array.from(document.querySelectorAll('input[name="diseases"]:checked')).map(cb => cb.value);
+                    
+                    if (weight && height) {
+                        const bmi = calculateBMI(weight, height);
+                        const category = getBMICategory(bmi);
+                        
+                        // Update results page
+                        bmiValue.textContent = bmi.toFixed(1);
+                        bmiCategory.textContent = category;
+                        
+                        // Position BMI marker
+                        const position = Math.min(Math.max((bmi - 10) / 30 * 100, 0), 100);
+                        bmiMarker.style.left = `${position}%`;
+                        
+                        // Generate recommendations
+                        generateRecommendations(diseases);
+                        
+                        // Show results page
+                        showPage('results');
+                    }
+                });
+            }
+
+            // Calculate BMI
+            function calculateBMI(weight, height) {
+                return weight / ((height / 100) ** 2);
+            }
+
+            // Get BMI Category
+            function getBMICategory(bmi) {
+                if (bmi < 18.5) return 'Underweight';
+                if (bmi < 25) return 'Normal weight';
+                if (bmi < 30) return 'Overweight';
+                return 'Obesity';
+            }
+
+            // Generate Recommendations
+            function generateRecommendations(diseases) {
+                nutritionRecommendations.innerHTML = '';
+                exerciseRecommendations.innerHTML = '';
+                
+                // Nutrition recommendations
+                const nutritionItems = [
+                    "Eat a balanced diet rich in fruits, vegetables, whole grains, and lean proteins.",
+                    "Stay hydrated by drinking at least 8 glasses of water per day.",
+                    "Limit processed foods, sugary drinks, and excessive salt intake."
+                ];
+                
+                if (diseases.includes('diabetes')) {
+                    nutritionItems.push("Monitor your carbohydrate intake and blood sugar levels regularly.");
+                }
+                
+                if (diseases.includes('hypertension')) {
+                    nutritionItems.push("Follow a low-sodium diet and consider the DASH eating plan.");
+                }
+                
+                nutritionItems.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> ${item}`;
+                    nutritionRecommendations.appendChild(li);
+                });
+                
+                // Exercise recommendations
+                const exerciseItems = [
+                    "Aim for at least 150 minutes of moderate-intensity aerobic activity per week.",
+                    "Include muscle-strengthening activities on 2 or more days per week.",
+                    "Find activities you enjoy to maintain consistency."
+                ];
+                
+                if (diseases.includes('heartDisease')) {
+                    exerciseItems.push("Consult with your doctor before starting any new exercise program.");
+                }
+                
+                exerciseItems.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> ${item}`;
+                    exerciseRecommendations.appendChild(li);
+                });
+            }
+
+            // Populate Healthy Foods
+            function populateHealthyFoods() {
+                foodsContainer.innerHTML = '';
+                const foodItems = [
+                    {title: "Grilled Salmon with Quinoa", image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", ingredients: ["Salmon fillet (150g)", "Quinoa (1/2 cup, cooked)", "Broccoli", "Olive oil", "Lemon juice", "Garlic"], benefits: ["High in omega-3 fatty acids for heart health", "Excellent source of protein", "Rich in vitamin D and B12", "Quinoa provides complete protein and fiber"]},
+                    {title: "Mixed Berries with Greek Yogurt", image: "https://images.unsplash.com/photo-1489450278009-acefdc719980?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", ingredients: ["Greek yogurt (1 cup)", "Mixed berries (1/2 cup)", "Honey (1 tsp)", "Almonds (1 tbsp, chopped)"], benefits: ["Probiotics for gut health", "High in antioxidants", "Excellent source of protein and calcium", "Natural sweetness without refined sugar"]},
+                    {title: "Green Smoothie", image: "https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", ingredients: ["Spinach (1 cup)", "Banana (1/2)", "Pineapple (1/2 cup)", "Greek yogurt (1/2 cup)", "Coconut water (1/2 cup)"], benefits: ["Packed with vitamins and minerals", "Natural energy boost", "Hydrating", "High in fiber for digestive health"]}
+                ];
+                
+                foodItems.forEach(food => {
+                    const foodCard = document.createElement('div');
+                    foodCard.className = 'food-card';
+                    foodCard.innerHTML = `
+                        <div class="food-image">
+                            <img src="${food.image}" alt="${food.title}">
+                        </div>
+                        <div class="food-info">
+                            <h3><i class="fas fa-utensils"></i> ${food.title}</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-clock"></i> 15 mins</span>
+                                <span><i class="fas fa-user"></i> Easy</span>
+                            </div>
+                            <p class="food-description">A nutritious and delicious meal to fuel your day.</p>
+                            <div class="food-benefits">
+                                <h4><i class="fas fa-star"></i> Benefits</h4>
+                                <ul>
+                                    <li>High in protein</li>
+                                    <li>Rich in vitamins</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                    foodCard.addEventListener('click', () => showFoodDetail(food));
+                    foodsContainer.appendChild(foodCard);
+                });
+            }
+
+            // Show Food Detail
+            function showFoodDetail(food) {
+                modalFoodTitle.textContent = food.title;
+                modalFoodImage.src = food.image;
+                modalFoodImage.alt = food.title;
+                
+                modalFoodIngredients.innerHTML = '';
+                food.ingredients.forEach(ingredient => {
+                    const li = document.createElement('li');
+                    li.textContent = ingredient;
+                    modalFoodIngredients.appendChild(li);
+                });
+                
+                modalFoodBenefits.innerHTML = '';
+                food.benefits.forEach(benefit => {
+                    const li = document.createElement('li');
+                    li.textContent = benefit;
+                    modalFoodBenefits.appendChild(li);
+                });
+                
+                foodDetailModal.style.display = 'flex';
+            }
+
+            // Close Food Detail Modal
+            if (closeModal) {
+                closeModal.addEventListener('click', () => {
+                    foodDetailModal.style.display = 'none';
+                });
+            }
+
+            window.addEventListener('click', (e) => {
+                if (e.target === foodDetailModal) {
+                    foodDetailModal.style.display = 'none';
+                }
+            });
+
+            // Populate Workouts
+            function populateWorkouts() {
+                workoutsContainer.innerHTML = '';
+                const workoutItems = [
+                    {title: "30-Minute HIIT Workout", image: "https://images.unsplash.com/photo-1534367507877-0edd93bd013b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", duration: "30 minutes", difficulty: "Intermediate", description: "High-intensity interval training to burn calories and improve cardiovascular health.", benefits: ["Burns calories quickly", "Improves cardiovascular endurance", "Boosts metabolism for hours after workout", "Time-efficient"]},
+                    {title: "Morning Yoga Flow", image: "https://images.unsplash.com/photo-1544367563-00fcf361f2d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", duration: "45 minutes", difficulty: "Beginner", description: "Gentle morning yoga sequence to improve flexibility and start your day mindfully.", benefits: ["Improves flexibility and balance", "Reduces stress and anxiety", "Enhances focus and concentration", "Promotes better sleep"]},
+                    {title: "Full Body Strength Training", image: "https://images.unsplash.com/photo-1534367507877-0edd93bd013b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", duration: "60 minutes", difficulty: "Advanced", description: "Comprehensive strength workout targeting all major muscle groups.", benefits: ["Builds lean muscle mass", "Increases bone density", "Boosts metabolism", "Improves functional strength"]}
+                ];
+                
+                workoutItems.forEach(workout => {
+                    const workoutCard = document.createElement('div');
+                    workoutCard.className = 'workout-card';
+                    workoutCard.innerHTML = `
+                        <div class="workout-image">
+                            <img src="${workout.image}" alt="${workout.title}">
+                        </div>
+                        <div class="workout-info">
+                            <h3><i class="fas fa-dumbbell"></i> ${workout.title}</h3>
+                            <div class="workout-meta">
+                                <span><i class="fas fa-clock"></i> ${workout.duration}</span>
+                                <span><i class="fas fa-level-up-alt"></i> ${workout.difficulty}</span>
+                            </div>
+                            <p class="workout-description">${workout.description}</p>
+                            <div class="workout-benefits">
+                                <h4><i class="fas fa-star"></i> Benefits</h4>
+                                <ul>
+                                    <li>Improves fitness</li>
+                                    <li>Burns calories</li>
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                    workoutsContainer.appendChild(workoutCard);
+                });
+            }
+
+            // Populate Gyms
+            function populateGyms() {
+                gymsContainer.innerHTML = '';
+                const gymItems = [
+                    {name: "FitZone Gym", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", rating: 4.5, members: 1200, distance: "2.5 km", description: "State-of-the-art fitness center with modern equipment and expert trainers.", features: ["Cardio Equipment", "Free Weights", "Group Classes", "Personal Training", "Swimming Pool", "Sauna"], subscriptions: [{name: "Basic", price: "$29.99/month"}, {name: "Premium", price: "$49.99/month"}, {name: "VIP", price: "$79.99/month"}]},
+                    {name: "BodyCraft Fitness", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", rating: 4.2, members: 800, distance: "1.8 km", description: "Boutique fitness studio specializing in strength training and bodybuilding.", features: ["Free Weights", "Powerlifting Area", "Personal Training", "Nutrition Counseling"], subscriptions: [{name: "Standard", price: "$39.99/month"}, {name: "Elite", price: "$59.99/month"}]},
+                    {name: "Zen Yoga Studio", image: "https://images.unsplash.com/photo-1544367563-00fcf361f2d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", rating: 4.8, members: 500, distance: "3.2 km", description: "Tranquil yoga studio offering various styles of yoga and meditation classes.", features: ["Yoga Classes", "Meditation Sessions", "Pilates", "Wellness Workshops"], subscriptions: [{name: "Drop-in", price: "$20/class"}, {name: "Monthly", price: "$89.99/month"}, {name: "Unlimited", price: "$129.99/month"}]}
+                ];
+                
+                gymItems.forEach(gym => {
+                    const gymCard = document.createElement('div');
+                    gymCard.className = 'gym-card';
+                    gymCard.innerHTML = `
+                        <div class="gym-image">
+                            <img src="${gym.image}" alt="${gym.name}">
+                        </div>
+                        <div class="gym-info">
+                            <h3><i class="fas fa-dumbbell"></i> ${gym.name}</h3>
+                            <div class="gym-rating">
+                                <i class="fas fa-star"></i> ${gym.rating}
+                            </div>
+                            <div class="gym-location">
+                                <i class="fas fa-map-marker-alt"></i> ${gym.distance}
+                            </div>
+                            <div class="gym-details">
+                                <div class="gym-detail">
+                                    <i class="fas fa-users"></i>
+                                    <div class="meta-value">${gym.members}</div>
+                                    <div class="meta-label">Members</div>
+                                </div>
+                                <div class="gym-detail">
+                                    <i class="fas fa-star"></i>
+                                    <div class="meta-value">${gym.rating}</div>
+                                    <div class="meta-label">Rating</div>
+                                </div>
+                            </div>
+                            <p class="gym-description">${gym.description}</p>
+                            <div class="gym-features">
+                                <h4><i class="fas fa-check-circle"></i> Facilities</h4>
+                                <div class="feature-tags">
+                                    ${gym.features.map(f => `<span class="feature-tag">${f}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    gymCard.addEventListener('click', () => showGymDetail(gym));
+                    gymsContainer.appendChild(gymCard);
+                });
+            }
+
+            // Show Gym Detail
+            function showGymDetail(gym) {
+                gymDetailName.textContent = gym.name;
+                gymDetailImage.src = gym.image;
+                gymDetailImage.alt = gym.name;
+                gymDetailRating.textContent = gym.rating;
+                gymDetailMembers.textContent = gym.members;
+                gymDetailDistance.textContent = gym.distance;
+                gymDetailDescription.textContent = gym.description;
+                
+                gymDetailFeatures.innerHTML = '';
+                gym.features.forEach(feature => {
+                    const div = document.createElement('div');
+                    div.className = 'feature-item';
+                    div.innerHTML = `<i class="fas fa-check"></i> ${feature}`;
+                    gymDetailFeatures.appendChild(div);
+                });
+                
+                gymDetailSubscriptions.innerHTML = '';
+                gym.subscriptions.forEach(sub => {
+                    const li = document.createElement('li');
+                    li.className = 'subscription-item';
+                    li.innerHTML = `
+                        <span>${sub.name}</span>
+                        <span>${sub.price}</span>
+                    `;
+                    gymDetailSubscriptions.appendChild(li);
+                });
+                
+                gymDetailModal.style.display = 'flex';
+            }
+
+            // Close Gym Detail Modal
+            if (closeGymModal) {
+                closeGymModal.addEventListener('click', () => {
+                    gymDetailModal.style.display = 'none';
+                });
+            }
+
+            window.addEventListener('click', (e) => {
+                if (e.target === gymDetailModal) {
+                    gymDetailModal.style.display = 'none';
+                }
+            });
+
+            // Populate Videos
+            function populateVideos() {
+                videosContainer.innerHTML = '';
+                const videoItems = [
+                    {title: "Beginner's Guide to Yoga", thumbnail: "https://img.youtube.com/vi/4pKly2JojMw/0.jpg", duration: "25:30", views: "120K", description: "Learn the basics of yoga with this gentle beginner's routine."},
+                    {title: "10-Minute Strength Building", thumbnail: "https://img.youtube.com/vi/ASdvN_XEl_c/0.jpg", duration: "10:00", views: "85K", description: "Quick and effective strength workout you can do anywhere."},
+                    {title: "30-Minute Cardio Blast", thumbnail: "https://img.youtube.com/vi/1R4A5G8Wl1k/0.jpg", duration: "30:00", views: "210K", description: "High-energy cardio session to boost your heart rate and burn calories."}
+                ];
+                
+                videoItems.forEach(video => {
+                    const videoCard = document.createElement('div');
+                    videoCard.className = 'video-card';
+                    videoCard.innerHTML = `
+                        <div class="video-thumbnail">
+                            <img src="${video.thumbnail}" alt="${video.title}">
+                            <div class="play-icon">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>${video.title}</h3>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> ${video.duration}</span>
+                                <span><i class="fas fa-eye"></i> ${video.views} views</span>
+                            </div>
+                            <p class="video-description">${video.description}</p>
+                        </div>
+                    `;
+                    videosContainer.appendChild(videoCard);
+                });
+            }
+
+            // Select Plan
+            selectPlanButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    showPage('payment');
+                });
+            });
+
+            // Payment Method Selection
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', () => {
+                    // Remove active class from all methods
+                    paymentMethods.forEach(m => m.classList.remove('active'));
+                    // Add active class to clicked method
+                    method.classList.add('active');
+                    
+                    // Hide all forms
+                    paymentForms.forEach(form => form.classList.remove('active'));
+                    // Show corresponding form
+                    const methodType = method.getAttribute('data-method');
+                    document.getElementById(`${methodType}PaymentForm`).classList.add('active');
+                });
+            });
+
+            // Calorie Calculator
+            calorieCalculatorForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const weight = parseFloat(document.getElementById('calcWeight').value);
+                const height = parseFloat(document.getElementById('calcHeight').value);
+                const age = parseFloat(document.getElementById('calcAge').value);
+                const gender = document.getElementById('calcGender').value;
+                const activity = document.getElementById('calcActivity').value;
+                
+                if (weight && height && age && gender && activity) {
+                    // Calculate BMR (Mifflin-St Jeor Equation)
+                    let bmr;
+                    if (gender === 'male') {
+                        bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+                    } else {
+                        bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+                    }
+                    
+                    // Activity multipliers
+                    const activityMultipliers = {
+                        sedentary: 1.2,
+                        light: 1.375,
+                        moderate: 1.55,
+                        active: 1.725,
+                        extra: 1.9
+                    };
+                    
+                    // Calculate TDEE
+                    const tdee = bmr * activityMultipliers[activity];
+                    
+                    // Update results
+                    bmrResult.textContent = Math.round(bmr) + ' calories/day';
+                    tdeeResult.textContent = Math.round(tdee) + ' calories/day';
+                    maintainCalories.textContent = Math.round(tdee);
+                    loseCalories.textContent = Math.round(tdee - 500);
+                    gainCalories.textContent = Math.round(tdee + 500);
+                    
+                    calculatorResults.style.display = 'block';
+                }
+            });
+
+            // Contact Form
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+            });
+
+            // Chatbot
+            chatbotToggle.addEventListener('click', () => {
+                chatbot.classList.toggle('active');
+            });
+
+            closeChatbot.addEventListener('click', () => {
+                chatbot.classList.remove('active');
+            });
+
+            chatSend.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message) {
+                    // Add user message
+                    addMessage(message, 'user');
+                    chatInput.value = '';
+                    
+                    // Simulate AI response
+                    setTimeout(() => {
+                        const responses = [
+                            "I understand. How else can I assist you?",
+                            "That's a great question. Based on your profile, I recommend focusing on balanced nutrition and regular exercise.",
+                            "For personalized advice, I suggest completing a health assessment in the app.",
+                            "I'm here to help with your fitness journey. What specific goals are you working towards?",
+                            "Have you checked out our new Sleep Advisor tool? It can give you personalized recommendations based on your lifestyle!",
+                            "For better sleep, aim for 7-9 hours nightly and maintain a consistent bedtime routine."
+                        ];
+                        const response = responses[Math.floor(Math.random() * responses.length)];
+                        addMessage(response, 'ai');
+                    }, 1000);
+                }
+            }
+
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+                messageDiv.textContent = text;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Initialize content
+            populateHealthyFoods();
+            populateWorkouts();
+            populateGyms();
+            populateVideos();
+
+            // --- Doctor AI: Advanced Sleep Advisor Logic ---
+
+            // --- Form Interactions ---
+            function setupSleepAdvisorForm() {
+                const stressSlider = document.getElementById('sleepStress');
+                const stressValue = document.getElementById('sleepStressValue');
+                const qualitySlider = document.getElementById('sleepQuality');
+                const qualityValue = document.getElementById('sleepQualityValue');
+                const conditionNoneCheckbox = document.getElementById('conditionNone');
+                const otherConditionCheckboxes = document.querySelectorAll('input[name="conditions"]:not(#conditionNone)');
+
+                if (stressSlider && stressValue) {
+                    stressSlider.oninput = function() {
+                        stressValue.textContent = this.value;
+                    };
+                }
+
+                if (qualitySlider && qualityValue) {
+                    qualitySlider.oninput = function() {
+                        qualityValue.textContent = this.value;
+                    };
+                }
+
+                // Exclusive "None" checkbox logic
+                if (conditionNoneCheckbox) {
+                    conditionNoneCheckbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            otherConditionCheckboxes.forEach(cb => {
+                                if (cb !== this) cb.checked = false;
+                            });
+                        }
+                    });
+                }
+                otherConditionCheckboxes.forEach(cb => {
+                    cb.addEventListener('change', function() {
+                        if (this.checked && conditionNoneCheckbox && this !== conditionNoneCheckbox) {
+                             conditionNoneCheckbox.checked = false;
+                        }
+                    });
+                });
+            }
+
+            // --- Form Submission & Calculation ---
+            function handleSleepAssessmentSubmit(e) {
+                e.preventDefault(); // Prevent default form submission
+
+                // Get form values
+                const age = parseInt(document.getElementById('sleepAge').value);
+                const gender = document.getElementById('sleepGender').value;
+                const activityLevel = document.getElementById('sleepActivityLevel').value;
+                const stressLevel = parseInt(document.getElementById('sleepStress').value);
+                const sleepQuality = parseInt(document.getElementById('sleepQuality').value);
+                const sleepSchedule = document.getElementById('sleepSchedule').value;
+                const sleepGoal = document.getElementById('sleepGoal').value;
+                const conditions = Array.from(document.querySelectorAll('input[name="conditions"]:checked')).map(cb => cb.value);
+
+                // Validate required age
+                if (isNaN(age) || age < 1 || age > 120) {
+                    alert("Please enter a valid age between 1 and 120.");
+                    return;
+                }
+
+                // --- Advanced AI Calculation Logic ---
+                let baseSleepHours = 0;
+                // 1. Age-based foundation (National Sleep Foundation guidelines)
+                if (age >= 18 && age <= 25) baseSleepHours = 7.5; // Young Adults
+                else if (age >= 26 && age <= 64) baseSleepHours = 7.0; // Adults
+                else if (age >= 65) baseSleepHours = 7.5; // Older Adults
+                else if (age >= 14 && age <= 17) baseSleepHours = 8.0; // Teenagers
+                else if (age >= 6 && age <= 13) baseSleepHours = 9.0; // School Age
+                else if (age >= 3 && age <= 5) baseSleepHours = 10.0; // Preschool
+                else if (age >= 1 && age <= 2) baseSleepHours = 11.0; // Toddlers
+
+                let adjustmentLog = []; // For debugging/summary
+
+                // 2. Gender Adjustment (simplified)
+                if (gender === 'female') {
+                    baseSleepHours += 0.15;
+                    adjustmentLog.push("Adjusted for gender (+0.15 hrs).");
+                }
+
+                // 3. Activity Adjustment
+                if (activityLevel === 'active' || activityLevel === 'extra') {
+                    baseSleepHours += 0.4;
+                    adjustmentLog.push("Adjusted for high activity (+0.4 hrs).");
+                } else if (activityLevel === 'moderate') {
+                    baseSleepHours += 0.2;
+                    adjustmentLog.push("Adjusted for moderate activity (+0.2 hrs).");
+                }
+
+                // 4. Stress Adjustment
+                if (stressLevel >= 8) {
+                    baseSleepHours += 0.6;
+                    adjustmentLog.push("Adjusted for high stress (+0.6 hrs).");
+                } else if (stressLevel >= 6) {
+                    baseSleepHours += 0.3;
+                    adjustmentLog.push("Adjusted for moderate stress (+0.3 hrs).");
+                } else if (stressLevel <= 3) {
+                    baseSleepHours -= 0.15; // Low stress might need slightly less
+                    adjustmentLog.push("Adjusted for low stress (-0.15 hrs).");
+                }
+
+                // 5. Current Sleep Quality Adjustment
+                if (sleepQuality <= 3) {
+                    baseSleepHours += 0.7;
+                    adjustmentLog.push("Adjusted for poor sleep quality (+0.7 hrs).");
+                } else if (sleepQuality <= 5) {
+                    baseSleepHours += 0.35;
+                    adjustmentLog.push("Adjusted for fair sleep quality (+0.35 hrs).");
+                } else if (sleepQuality >= 9) {
+                    baseSleepHours -= 0.15; // Good quality might need slightly less
+                    adjustmentLog.push("Adjusted for excellent sleep quality (-0.15 hrs).");
+                }
+
+                // 6. Schedule Adjustment
+                if (sleepSchedule === 'irregular') {
+                    baseSleepHours += 0.25;
+                    adjustmentLog.push("Adjusted for irregular schedule (+0.25 hrs).");
+                } else if (sleepSchedule === 'shift') {
+                    baseSleepHours += 0.5;
+                    adjustmentLog.push("Adjusted for shift work (+0.5 hrs).");
+                }
+
+                // 7. Condition Adjustments
+                if (conditions.includes('insomnia') || conditions.includes('anxiety')) {
+                    baseSleepHours += 0.4; // Need extra for recovery/fragmentation
+                    adjustmentLog.push("Adjusted for insomnia/anxiety (+0.4 hrs).");
+                }
+                if (conditions.includes('sleepApnea') || conditions.includes('rls')) {
+                    baseSleepHours += 0.5; // Sleep might be fragmented, need more time in bed
+                    adjustmentLog.push("Adjusted for sleep disorder (+0.5 hrs).");
+                }
+
+                // Ensure sleep time is within reasonable bounds
+                let recommendedSleep = Math.min(Math.max(baseSleepHours, 4), 12);
+                // Round to nearest 0.25 hour for precision
+                recommendedSleep = Math.round(recommendedSleep * 4) / 4;
+
+                // --- Calculate Sleep Efficiency Score (Simplified AI Metric) ---
+                // Based on how close their inputs are to "ideal" for good sleep
+                let efficiencyScore = 100;
+                if (stressLevel > 6) efficiencyScore -= (stressLevel - 6) * 5; // High stress penalizes score
+                if (sleepQuality < 6) efficiencyScore -= (6 - sleepQuality) * 7; // Poor quality penalizes
+                if (sleepSchedule === 'irregular') efficiencyScore -= 10;
+                if (sleepSchedule === 'shift') efficiencyScore -= 20;
+                if (conditions.includes('none')) efficiencyScore += 5; // Bonus for no known issues
+                else {
+                    efficiencyScore -= conditions.filter(c => c !== 'none').length * 8; // Penalty per condition
+                }
+                efficiencyScore = Math.max(0, Math.min(efficiencyScore, 100)); // Clamp between 0 and 100
+
+
+                // --- Display Results ---
+                document.getElementById('recommendedSleepDuration').textContent = `${recommendedSleep} hours`;
+                // Calculate Bedtime (assuming 6:30 AM wake-up)
+                const wakeUpTime = new Date();
+                wakeUpTime.setHours(6, 30, 0, 0); // 6:30 AM
+                const bedTime = new Date(wakeUpTime.getTime() - (recommendedSleep * 60 * 60 * 1000));
+                const bedTimeOptions = { hour: '2-digit', minute: '2-digit', hour12: true };
+                document.getElementById('suggestedBedtime').textContent = bedTime.toLocaleTimeString([], bedTimeOptions);
+                document.getElementById('sleepEfficiencyScore').textContent = `${efficiencyScore.toFixed(0)}%`;
+
+                // --- Generate Health Summary ---
+                let summaryText = `Based on your inputs, Doctor AI recommends ${recommendedSleep} hours of sleep per night. `;
+                if (efficiencyScore >= 80) {
+                    summaryText += "Your sleep profile is quite healthy. Focus on maintaining good habits!";
+                } else if (efficiencyScore >= 60) {
+                    summaryText += "Your sleep could be improved. The tips below will help you get better rest.";
+                } else {
+                    summaryText += "Your sleep profile suggests potential challenges. The personalized plan is crucial for improvement.";
+                }
+                document.getElementById('sleepHealthSummary').textContent = summaryText;
+
+                // --- Generate Advanced Tips ---
+                const tipsList = document.getElementById('sleepTipsList');
+                tipsList.innerHTML = ''; // Clear previous tips
+
+                const tips = [];
+                if (conditions.includes('insomnia')) {
+                    tips.push("Establish a strict, relaxing bedtime routine. Consistency is key, even on weekends.");
+                    tips.push("Use the bedroom only for sleep and intimacy. Avoid work, eating, or screens in bed.");
+                }
+                if (conditions.includes('sleepApnea')) {
+                    tips.push("If you snore loudly or feel unrested, consult a doctor. A sleep study might be recommended.");
+                    tips.push("If prescribed, use your CPAP machine every night. It significantly improves sleep quality and health.");
+                }
+                if (conditions.includes('rls')) {
+                    tips.push("Reduce caffeine and alcohol, especially in the evening. These can worsen RLS symptoms.");
+                    tips.push("A warm bath or gentle leg stretches before bed may help ease uncomfortable sensations.");
+                }
+                if (conditions.includes('anxiety')) {
+                    tips.push("Practice daily stress management. Techniques like journaling, meditation, or deep breathing are effective.");
+                    tips.push("Consider setting aside 'worry time' earlier in the day to clear your mind before bed.");
+                }
+                if (stressLevel > 7) {
+                    tips.push("Prioritize stress reduction. Regular exercise, hobbies, and social support are vital.");
+                    tips.push("Avoid caffeine after 2 PM and intense exercise within 3 hours of bedtime.");
+                }
+                if (sleepQuality < 5) {
+                    tips.push("Optimize your sleep environment: cool (65-68°F), dark, and quiet.");
+                    tips.push("Evaluate your mattress and pillows for comfort and support.");
+                    tips.push("Avoid large meals, alcohol, and nicotine close to bedtime.");
+                }
+                if (activityLevel === 'sedentary') {
+                    tips.push("Incorporate regular physical activity. Aim for at least 150 minutes of moderate exercise weekly.");
+                    tips.push("Even light activity like walking can improve sleep quality.");
+                }
+                if (sleepSchedule === 'irregular') {
+                    tips.push("Try to go to bed and wake up at the same time every day, even on weekends. Consistency anchors your circadian rhythm.");
+                }
+                if (sleepSchedule === 'shift') {
+                    tips.push("Use blackout curtains or an eye mask to sleep in a dark room during the day.");
+                    tips.push("Consider light therapy to help adjust your internal clock when shifting schedules.");
+                }
+                if (sleepGoal === 'quality' || sleepGoal === 'all') {
+                     tips.push("Dim the lights in your home 1-2 hours before your target bedtime.");
+                     tips.push("Limit screen time before bed, or use blue light filters if you must use devices.");
+                }
+                if (sleepGoal === 'timing' || sleepGoal === 'all') {
+                     tips.push("Gradually adjust your bedtime by 15-30 minutes each night until you reach your desired time.");
+                     tips.push("Get bright light exposure in the morning to help set your body clock.");
+                }
+
+                // Add general tips if the list is still short
+                if (tips.length < 4) {
+                    tips.push("Aim for 7-9 hours of sleep per night for optimal health and performance.");
+                    tips.push("Keep your bedroom temperature between 65-68°F (18-20°C) for best sleep.");
+                    tips.push("Avoid large meals, caffeine, and alcohol close to bedtime.");
+                    tips.push("If you can't fall asleep within 20 minutes, get up and do a quiet activity until sleepy.");
+                }
+
+                tips.forEach(tip => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success); margin-right: 8px;"></i> ${tip}`;
+                    tipsList.appendChild(li);
+                });
+
+                // --- Generate 7-Day Sleep Hygiene Plan ---
+                const planList = document.getElementById('sleepHygienePlan');
+                planList.innerHTML = '';
+
+                const planSteps = [
+                    "Set a consistent bedtime and wake time. Stick to it even on weekends!",
+                    "Create a relaxing pre-sleep routine (e.g., reading, bath, meditation). Start this 30-60 mins before bed.",
+                    "Optimize your bedroom: cool, dark, quiet. Invest in comfort if needed.",
+                    "Avoid caffeine (coffee, tea, soda, chocolate) after 2 PM.",
+                    "Get some sunlight exposure in the morning to regulate your circadian rhythm.",
+                    "Engage in regular physical activity, but not vigorous exercise within 3 hours of bedtime.",
+                    "Tonight, practice one new tip from the 'Personalized Tips' list above."
+                ];
+
+                planSteps.forEach(step => {
+                    const li = document.createElement('li');
+                    li.textContent = step;
+                    planList.appendChild(li);
+                });
+
+
+                // Show the results section
+                document.getElementById('sleepResultsSection').style.display = 'block';
+
+                // Scroll to results
+                document.getElementById('sleepResultsSection').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Ensure DOM is loaded before setting up event listeners
+            setupSleepAdvisorForm();
+
+            const sleepForm = document.getElementById('sleepAssessmentForm');
+            if (sleepForm) {
+                sleepForm.addEventListener('submit', handleSleepAssessmentSubmit);
+            }
+        });
+    </script>
+</body>
+</html>
