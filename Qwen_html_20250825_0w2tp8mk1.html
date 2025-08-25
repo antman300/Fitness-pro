@@ -8,9 +8,9 @@
     <style>
         /* Color Palette */
         :root {
-            --primary: #6a11cb;
-            --secondary: #2575fc;
-            --accent: #ff4e50;
+            --primary: #9d4edd;
+            --secondary: #00a8e8;
+            --accent: #f72585;
             --success: #00c9a7;
             --warning: #ffc107;
             --danger: #dc3545;
@@ -2043,6 +2043,7 @@
                         <li><a href="#" class="nav-link" data-page="workouts"><i class="fas fa-dumbbell"></i> Workouts</a></li>
                         <li><a href="#" class="nav-link" data-page="healthyFoods"><i class="fas fa-utensils"></i> Healthy Foods</a></li>
                         <li><a href="#" class="nav-link" data-page="sleepAdvisor"><i class="fas fa-moon"></i> Sleep Advisor</a></li> <!-- Added Sleep Advisor Link -->
+                        <li><a href="#" class="nav-link" data-page="meditation"><i class="fas fa-brain"></i> Meditation</a></li>
                         <li><a href="#" class="nav-link" data-page="videos"><i class="fas fa-play-circle"></i> Videos</a></li>
                         <li><a href="#" class="nav-link" data-page="gyms"><i class="fas fa-dumbbell"></i> Gyms</a></li>
                         <li><a href="#" class="nav-link" data-page="plans"><i class="fas fa-clipboard-list"></i> Plans</a></li>
@@ -2410,6 +2411,20 @@
             </div>
         </div>
         <!-- End of Doctor AI: Advanced Sleep Advisor Page -->
+
+        <!-- Meditation Page -->
+        <div id="meditationPage" class="page">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fas fa-brain"></i> Meditation & Mindfulness</h2>
+                    <p>Find your inner peace with our guided meditation sessions.</p>
+                </div>
+
+                <div class="workouts-container" id="meditationsContainer">
+                    <!-- Meditation cards will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
 
         <!-- Results Page -->
         <div id="resultsPage" class="page">
@@ -2929,6 +2944,7 @@
                         <li><a href="#" onclick="showPage('workouts')"><i class="fas fa-chevron-right"></i> Workouts</a></li>
                         <li><a href="#" onclick="showPage('healthyFoods')"><i class="fas fa-chevron-right"></i> Healthy Foods</a></li>
                         <li><a href="#" onclick="showPage('sleepAdvisor')"><i class="fas fa-chevron-right"></i> Sleep Advisor</a></li> <!-- Added Sleep Advisor Link -->
+                        <li><a href="#" onclick="showPage('meditation')"><i class="fas fa-chevron-right"></i> Meditation</a></li>
                         <li><a href="#" onclick="showPage('videos')"><i class="fas fa-chevron-right"></i> Videos</a></li>
                         <li><a href="#" onclick="showPage('gyms')"><i class="fas fa-chevron-right"></i> Gyms</a></li>
                         <li><a href="#" onclick="showPage('plans')"><i class="fas fa-chevron-right"></i> Plans</a></li>
@@ -3533,6 +3549,44 @@
             populateWorkouts();
             populateGyms();
             populateVideos();
+            populateMeditations();
+
+            // Populate Meditations
+            function populateMeditations() {
+                const meditationsContainer = document.getElementById('meditationsContainer');
+                if (!meditationsContainer) return;
+                meditationsContainer.innerHTML = '';
+                const meditationItems = [
+                    {title: "10-Minute Mindfulness Meditation", image: "https://images.unsplash.com/photo-1506126613408-4e63a5f3c8da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", duration: "10 minutes", difficulty: "Beginner", description: "A short session to focus on your breath and find your center.", benefits: ["Reduces stress", "Improves focus", "Promotes relaxation"]},
+                    {title: "20-Minute Body Scan Meditation", image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", duration: "20 minutes", difficulty: "Intermediate", description: "A guided meditation to bring awareness to every part of your body.", benefits: ["Releases tension", "Enhances body awareness", "Improves sleep"]},
+                    {title: "5-Minute Gratitude Meditation", image: "https://images.unsplash.com/photo-1593184947254-95493735a22d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", duration: "5 minutes", difficulty: "Beginner", description: "A quick session to cultivate a sense of gratitude and positivity.", benefits: ["Boosts mood", "Reduces negative emotions", "Increases happiness"]}
+                ];
+
+                meditationItems.forEach(meditation => {
+                    const meditationCard = document.createElement('div');
+                    meditationCard.className = 'workout-card'; // Re-using workout-card style
+                    meditationCard.innerHTML = `
+                        <div class="workout-image">
+                            <img src="${meditation.image}" alt="${meditation.title}">
+                        </div>
+                        <div class="workout-info">
+                            <h3><i class="fas fa-brain"></i> ${meditation.title}</h3>
+                            <div class="workout-meta">
+                                <span><i class="fas fa-clock"></i> ${meditation.duration}</span>
+                                <span><i class="fas fa-level-up-alt"></i> ${meditation.difficulty}</span>
+                            </div>
+                            <p class="workout-description">${meditation.description}</p>
+                            <div class="workout-benefits">
+                                <h4><i class="fas fa-star"></i> Benefits</h4>
+                                <ul>
+                                    ${meditation.benefits.map(b => `<li>${b}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                    meditationsContainer.appendChild(meditationCard);
+                });
+            }
 
             // --- Doctor AI: Advanced Sleep Advisor Logic ---
 
